@@ -1,0 +1,12 @@
+<UserControl x:Class="NexusReceiver.Settings.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Settings, Connection History &amp; Logs" FontSize="24" FontWeight="Bold" Margin="0,0,0,14"/>
+        <CheckBox x:Name="ChkMinimizeTray" Content="Minimize to System Tray on close" IsChecked="True" Foreground="{StaticResource NexusText}" Checked="TrayChanged" Unchecked="TrayChanged" Margin="0,0,0,14"/>
+        <TextBlock Text="Recent Connections (SQLite)" FontWeight="SemiBold" Foreground="{StaticResource NexusCyan}" Margin="0,0,0,6"/>
+        <ListBox x:Name="LstHistory" Height="160" Background="{StaticResource NexusCard}" Foreground="{StaticResource NexusText}" Margin="0,0,0,14"/>
+        <TextBlock Text="Live Diagnostic &amp; Safety Watchdog Log" FontWeight="SemiBold" Foreground="{StaticResource NexusCyan}" Margin="0,0,0,6"/>
+        <TextBox x:Name="TxtLogs" Height="210" IsReadOnly="True" VerticalScrollBarVisibility="Auto" Background="#0A0E15" Foreground="#8CF2FF" FontFamily="Consolas"/>
+    </StackPanel>
+</UserControl>

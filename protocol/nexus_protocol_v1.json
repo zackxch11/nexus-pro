@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus-controller.local/schemas/protocol-v1.json",
+  "title": "NEXUS Controller Wire Protocol v1.0",
+  "type": "object",
+  "required": ["v", "type", "seq", "ts"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "type": {
+      "type": "string",
+      "enum": ["pair_req", "pair_ack", "input_state", "heartbeat", "heartbeat_ack", "disconnect", "error", "device_telemetry"]
+    },
+    "seq": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "ts": { "type": "integer", "minimum": 0 },
+    "sessionToken": { "type": "string", "minLength": 16, "maxLength": 128 },
+    "payload": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "input_state" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["buttons", "lx", "ly", "rx", "ry", "lt", "rt"],
+            "properties": {
+              "buttons": { "type": "integer", "minimum": 0, "maximum": 65535 },
+              "lx": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+              "ly": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+              "rx": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+              "ry": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+              "lt": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "rt": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

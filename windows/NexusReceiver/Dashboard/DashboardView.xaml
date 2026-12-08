@@ -1,0 +1,68 @@
+<UserControl x:Class="NexusReceiver.Dashboard.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,18">
+            <StackPanel>
+                <TextBlock Text="Receiver Dashboard" FontSize="24" FontWeight="Bold" Foreground="{StaticResource NexusText}"/>
+                <TextBlock x:Name="TxtDriverBanner" Text="Initializing virtual controller driver..." FontSize="13" Foreground="{StaticResource NexusMuted}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BtnToggleServer" Content="Start Wi-Fi" Width="135" Height="40" Click="ToggleServer_Click"
+                        Background="{StaticResource NexusCyan}" Foreground="#081018" FontWeight="Bold"/>
+                <Button x:Name="BtnDisconnect" Content="Disconnect" Width="120" Height="40" Margin="10,0,0,0"
+                        Click="Disconnect_Click" IsEnabled="False" Background="{StaticResource NexusCard}" Foreground="{StaticResource NexusText}" BorderBrush="{StaticResource NexusBorder}"/>
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Wi-Fi & QR Pairing Card -->
+            <Border Grid.Column="0" Background="{StaticResource NexusCard}" BorderBrush="{StaticResource NexusBorder}" BorderThickness="1" CornerRadius="14" Padding="20" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="WI-FI QR PAIRING (LOWEST LATENCY)" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource NexusCyan}"/>
+                    <TextBlock x:Name="TxtLanIp" Text="LAN IP: Detecting..." FontSize="15" Margin="0,10,0,2"/>
+                    <TextBlock x:Name="TxtPin" Text="PIN: ------" FontSize="30" FontWeight="Bold" Foreground="{StaticResource NexusIce}" Margin="0,2,0,10"/>
+                    <Image x:Name="ImgQr" Width="195" Height="195" HorizontalAlignment="Left" Margin="0,4,0,12"/>
+                    <Button Content="Regenerate 6-Digit PIN" Width="180" Height="34" HorizontalAlignment="Left" Click="RegenPin_Click"
+                            Background="{StaticResource NexusSurface}" Foreground="{StaticResource NexusText}" BorderBrush="{StaticResource NexusBorder}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Right Column: Connection Status + Bluetooth Card -->
+            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                <Border Background="{StaticResource NexusCard}" BorderBrush="{StaticResource NexusBorder}" BorderThickness="1" CornerRadius="14" Padding="18" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="CONNECTION &amp; VIRTUAL CONTROLLER" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource NexusCyan}"/>
+                        <TextBlock x:Name="TxtConnStatus" Text="Status: Waiting for NEXUS Mobile..." FontSize="15" Margin="0,12,0,6"/>
+                        <TextBlock x:Name="TxtPhoneInfo" Text="Phone: None" FontSize="13" Foreground="{StaticResource NexusMuted}" Margin="0,3"/>
+                        <TextBlock x:Name="TxtLatency" Text="Latency: -- ms | Rate: 0 Hz" FontSize="13" Foreground="{StaticResource NexusMuted}" Margin="0,3"/>
+                        <TextBlock x:Name="TxtBattery" Text="Phone Battery: --%" FontSize="13" Foreground="{StaticResource NexusMuted}" Margin="0,3"/>
+                        <TextBlock x:Name="TxtVirtualController" Text="Virtual Xbox 360: Checking..." FontSize="13" Foreground="{StaticResource NexusIce}" Margin="0,12,0,2" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Bluetooth Direct Card -->
+                <Border Background="{StaticResource NexusCard}" BorderBrush="{StaticResource NexusBorder}" BorderThickness="1" CornerRadius="14" Padding="18">
+                    <StackPanel>
+                        <TextBlock Text="DIRECT BLUETOOTH (ZERO COM PORTS)" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource NexusCyan}"/>
+                        <TextBlock Text="Just pair your phone in Windows Bluetooth once, click Start below, then tap your PC in NEXUS Mobile:"
+                                   FontSize="11" Foreground="{StaticResource NexusMuted}" TextWrapping="Wrap" Margin="0,6,0,10"/>
+                        <Button x:Name="BtnToggleBt" Content="Start Direct Bluetooth (No COM Port)" Width="260" Height="36" HorizontalAlignment="Left" Click="ToggleBt_Click"
+                                Background="{StaticResource NexusSurface}" Foreground="{StaticResource NexusCyan}" BorderBrush="{StaticResource NexusCyan}" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="TxtBtStatus" Text="Bluetooth: Ready" FontSize="12" Foreground="{StaticResource NexusMuted}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

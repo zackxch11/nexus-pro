@@ -1,0 +1,5 @@
+-keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
+-keep class com.nexus.controller.** { *; }
+-keep class com.journeyapps.** { *; }
+-dontwarn com.journeyapps.**
+-dontwarn com.google.zxing.**
