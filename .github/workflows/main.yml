@@ -1,0 +1,54 @@
+name: Build NEXUS Controller v3.5
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-protocol-and-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run C++ Bridge & Python Protocol/WebSocket E2E Tests
+        run: |
+          g++ -std=c++20 -O2 -Iwindows/NexusReceiver/VirtualGamepad/native \
+            windows/NexusReceiver/VirtualGamepad/native/nexus_virtualhid_bridge.cpp \
+            tests/test_native_bridge.cpp -o /tmp/test_native_bridge
+          /tmp/test_native_bridge
+          python3 tests/test_protocol_and_math.py
+          python3 tests/test_websocket_e2e.py
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build Windows Receiver & Native Bridge
+        shell: pwsh
+        run: .\scripts\build_all.ps1 -SkipAndroid
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-Receiver-Windows-x64
+          path: dist/windows/
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build Android APKs
+        working-directory: android
+        run: gradle assembleDebug assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-Mobile-Android-APKs
+          path: android/app/build/outputs/apk/
